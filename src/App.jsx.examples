@@ -1,0 +1,45 @@
+import { useState } from 'react'
+
+function App() {
+
+  // standard variable
+  let counter = 0
+  // state variable (reactive)
+  const myState = useState('Ciao')
+  console.log(myState);
+  
+  const [count, setCount] = useState(0)
+
+
+  // define the function to call on button click
+  function increment() {
+    setCount(count + 1)
+    counter++ // counter = counter + 1
+    console.log(counter);
+  }
+
+  // define the function to call on button click
+  function sayHello() {
+    console.log('Hello');
+
+  }
+
+  return (
+    <>
+      <p>{count}</p>
+      <p>{counter}</p>
+      {/* Calls the increment function on click*/}
+      {/* <button onClick={()=> counter++}>Increment</button> */}
+      <button onClick={increment}>Increment</button>
+      <hr />
+
+      {/* Calls the sayHello function on click */}
+      <button onClick={sayHello} > Click me</button>
+
+      {/* Calls an anonymous function on click */}
+      <button onClick={() => { console.log('hi there'); }}>Say Hi</button>
+    </>
+  )
+}
+
+export default App
